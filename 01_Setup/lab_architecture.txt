@@ -1,0 +1,29 @@
+CYBERSECURITY LAB ARCHITECTURE
+
+Host:
+Windows computer running Oracle VirtualBox.
+
+Virtual Machine 1:
+Kali Linux
+Role: Security testing machine.
+Tools: Nmap, Greenbone, Wireshark.
+Network: NAT + Host-only.
+
+Virtual Machine 2:
+Metasploitable 2
+Role: Intentionally vulnerable target machine.
+Network: Host-only only.
+
+Network Design:
+NAT provides internet connectivity to Kali.
+Host-only provides isolated communication between Kali
+and Metasploitable 2.
+
+Security Boundary:
+Metasploitable 2 must not be exposed directly to
+the internet or bridged to the physical network.
+
+Verification:
+Actual interface names, IP addresses and adapter
+settings will be documented after verification.
+

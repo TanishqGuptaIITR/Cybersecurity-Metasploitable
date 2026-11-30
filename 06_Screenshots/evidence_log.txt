@@ -1,0 +1,59 @@
+CYBERSECURITY ASSESSMENT — EVIDENCE LOG
+
+Purpose:
+Track all evidence collected during the assessment.
+
+EVIDENCE REGISTER
+
+ID: E001
+Category: Environment Setup
+Description: Virtual machine configuration
+File: [Pending]
+Status: Pending
+
+ID: E002
+Category: Network Configuration
+Description: NAT and Host-only adapter verification
+File: [Pending]
+Status: Pending
+
+ID: E003
+Category: Initial Reconnaissance
+Description: Initial TCP port and service scan
+File: 02_Reconnaissance/metasploitable_initial_scan.nmap
+Status: Verified
+
+ID: E004
+Category: Full-Port Scan and Service Enumeration
+Description: Full TCP port scan and targeted service enumeration
+Files:
+02_Reconnaissance/metasploitable_full_version_scan.nmap
+02_Reconnaissance/metasploitable_service_enum.nmap
+Status: Verified
+ID: E005
+Category: Vulnerability Assessment
+Description: Greenbone scan results
+File: 06_Screenshots/E005_anonymous_ftp_validation.png
+Status: Verified
+
+ID: E006
+Category: Proof of Concept
+Description: Evidence of selected vulnerability validation
+File: 06_Screenshots/E006_vsftpd_backdoor_validation.png 
+Status: Verified
+
+ID: E007
+Category: Packet Capture
+Description: Wireshark packet capture
+File: [Pending]
+Status: Pending
+
+ID: E008
+Category: Remediation
+Description: Recommended security improvements
+File: [Pending]
+Status: Pending
+
+IMPORTANT:
+Never mark evidence as complete until the actual file
+has been saved and checked.

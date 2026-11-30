@@ -1,0 +1,101 @@
+
+CYBERSECURITY ASSESSMENT — PROOF OF CONCEPT
+
+PROJECT:
+Metasploitable 2 Security Assessment
+
+TARGET IP:
+192.168.56.102
+
+POC ID:
+POC-001
+
+1. VULNERABILITY DETAILS
+
+Vulnerability Name:
+[To be identified]
+
+Affected Service:
+[ ]
+
+Affected Port:
+[ ]
+
+CVE ID:
+[If applicable]
+
+CVSS Score:
+[If verified]
+
+2. OBJECTIVE
+
+Explain what security weakness is being investigated
+and what the demonstration intends to establish.
+
+3. LAB CONDITIONS
+
+Testing Machine: Kali Linux
+Target Machine: Metasploitable 2
+Target IP: 192.168.56.102
+
+4. PRE-VALIDATION EVIDENCE
+
+Relevant Nmap output:
+[ ]
+
+Greenbone finding:
+[ ]
+
+Other supporting evidence:
+[ ]
+
+5. VALIDATION PROCEDURE
+
+Tools used:
+[ ]
+
+Commands executed:
+[ ]
+
+Step-by-step procedure:
+[ ]
+
+6. OBSERVED RESULT
+
+Expected result:
+[ ]
+
+Actual result:
+[ ]
+
+Was the vulnerability successfully validated?
+[Yes / No / Inconclusive]
+
+7. EVIDENCE
+
+Screenshot filenames:
+[ ]
+
+Terminal output:
+[ ]
+
+Other evidence:
+[ ]
+
+8. SECURITY IMPACT
+
+Explain the potential impact if this weakness
+were exploited on a real system.
+
+9. REMEDIATION
+
+Recommended fix:
+[ ]
+
+Verification after remediation:
+[ ]
+
+10. CONCLUSION
+
+Summarize what the demonstration established.
+Do not claim successful exploitation without evidence.

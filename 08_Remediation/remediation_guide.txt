@@ -1,0 +1,71 @@
+CYBERSECURITY ASSESSMENT
+REMEDIATION GUIDE
+
+Target: Metasploitable 2
+Assessment environment: Isolated VirtualBox Host-only network
+
+1. ANONYMOUS FTP ACCESS
+
+Finding:
+The FTP service on TCP port 21 permits anonymous authentication.
+
+Risk:
+Unauthenticated users may gain access to files made available through
+the FTP service. In this assessment, anonymous login was confirmed,
+but the root directory listing was empty. File upload and download
+permissions were not tested.
+
+Remediation:
+- Disable anonymous FTP authentication unless explicitly required.
+- If anonymous access is necessary, restrict it to a dedicated,
+  read-only directory.
+- Apply filesystem permissions that prevent unauthorized access.
+- Monitor FTP authentication and access logs.
+- Prefer secure file transfer protocols such as SFTP or FTPS.
+
+Verification:
+Attempt anonymous authentication after applying the configuration.
+Confirm that access is denied or restricted to the intended directory.
+
+2. VSFTPD 2.3.4 BACKDOOR
+CVE: CVE-2011-2523
+CVSS: 9.8 Critical (CVSS 3.1)
+
+Finding:
+The target's vsFTPd 2.3.4 service was confirmed vulnerable using
+the Nmap ftp-vsftpd-backdoor script. The test demonstrated execution
+of the id command with uid=0(root).
+
+Risk:
+The backdoor can permit unauthenticated remote command execution
+with root privileges.
+
+Remediation:
+- Immediately stop and disable the affected vsFTPd service.
+- Remove the compromised/backdoored binary.
+- Install a trusted, patched version from an official repository.
+- Verify package integrity and investigate possible compromise.
+- Restrict FTP access using firewall rules.
+- Prefer SFTP where possible.
+- Review system logs and rebuild the system if compromise is suspected.
+
+Verification:
+Confirm the installed package is trusted and patched.
+Repeat a safe vulnerability check to verify the backdoor is absent.
+
+3. GENERAL SECURITY RECOMMENDATIONS
+
+- Disable unnecessary network services.
+- Restrict exposed ports using firewall rules.
+- Replace obsolete software with supported versions.
+- Enforce strong authentication.
+- Use encrypted protocols for remote administration.
+- Monitor logs and regularly perform vulnerability assessments.
+- Keep operating systems and applications updated.
+
+ASSESSMENT LIMITATIONS
+
+This guide documents recommended defensive actions.
+No remediation was applied to the target during this assessment.
+Verification after remediation remains pending.
+

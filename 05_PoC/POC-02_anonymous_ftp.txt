@@ -1,0 +1,72 @@
+PROOF OF CONCEPT 02
+===================
+
+TITLE:
+Anonymous FTP Authentication
+
+TARGET:
+Metasploitable 2
+IP: 192.168.56.102
+
+VULNERABILITY:
+Anonymous FTP access permitted
+
+AFFECTED SERVICE:
+FTP
+Port: 21/tcp
+
+OBJECTIVE:
+To determine whether the FTP server permits
+authentication without a named user account.
+
+TOOLS:
+Kali Linux
+Nmap
+FTP command-line client
+
+DETECTION COMMAND:
+nmap --privileged -n -p 21 --script ftp-anon 192.168.56.102
+
+MANUAL VALIDATION:
+ftp 192.168.56.102
+
+Username:
+anonymous
+
+OBSERVED RESULT:
+Nmap reported:
+Anonymous FTP login allowed (FTP code 230)
+
+Manual FTP client reported:
+230 Login successful.
+
+DIRECTORY INSPECTION:
+Remote directory: /
+
+The directory listing was empty.
+No files were observed.
+
+RESULT:
+Anonymous authentication was confirmed.
+
+SECURITY IMPACT:
+If anonymous access is not required, it may allow
+unauthorized users to access the FTP service.
+The actual impact depends on the permissions and
+files exposed through the account.
+
+LIMITATIONS:
+The directory listing was empty.
+File upload and download permissions were not tested.
+No claim of file disclosure or upload capability is made.
+
+EVIDENCE:
+06_Screenshots/E005_anonymous_ftp_validation.png
+
+RELATED FINDING:
+03_Vulnerability_Scans/ftp_anonymous_access.txt
+
+RECOMMENDATION:
+Disable anonymous FTP access unless explicitly required.
+If required, restrict it to a dedicated read-only directory
+and apply appropriate network access controls.

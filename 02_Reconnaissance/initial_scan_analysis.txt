@@ -1,0 +1,42 @@
+
+INITIAL RECONNAISSANCE SCAN ANALYSIS
+
+Target IP: 192.168.56.102
+Tool: Nmap 7.99
+Scan type: Default TCP port scan with service detection
+
+Command:
+nmap -sV -n 192.168.56.102
+
+RESULTS
+
+- Target host was reachable.
+- 23 open TCP ports were identified.
+- Multiple network services were detected.
+- Service version detection was performed.
+
+COMPARISON WITH FULL-VERSION SCAN
+
+The initial scan identified 23 open TCP ports.
+The subsequent full-port scan identified 30 open TCP ports.
+
+The full-port scan used the -p- option to examine
+all 65,535 TCP ports.
+
+Seven additional open ports were identified:
+
+3632, 6697, 8787, 36861, 47969, 56281 and 57410.
+
+CONCLUSION
+
+The initial scan provided a preliminary view of
+the target's exposed services.
+
+The full-port scan provided a more comprehensive
+view of the TCP attack surface.
+
+EVIDENCE
+
+metasploitable_initial_scan.nmap
+metasploitable_initial_scan.gnmap
+metasploitable_initial_scan.xml

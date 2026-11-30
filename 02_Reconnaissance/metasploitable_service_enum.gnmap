@@ -1,0 +1,4 @@
+# Nmap 7.991 scan initiated Thu Nov 26 01:25:46 2026 as: /usr/lib/nmap/nmap --privileged -n -sC -sV -p 21,3632,6667,6697,8787 -oA /home/kali/metasploitable_service_enum 192.168.56.102
+Host: 192.168.56.102 ()	Status: Up
+Host: 192.168.56.102 ()	Ports: 21/open/tcp//ftp//vsftpd 2.3.4/, 3632/open/tcp//distccd//distccd v1 ((GNU) 4.2.4 (Ubuntu 4.2.4-1ubuntu4))/, 6667/open/tcp//irc//UnrealIRCd/, 6697/open/tcp//irc//UnrealIRCd/, 8787/open/tcp//drb//Ruby DRb RMI (Ruby 1.8; path |usr|lib|ruby|1.8|drb)/
+# Nmap done at Thu Nov 26 01:25:53 2026 -- 1 IP address (1 host up) scanned in 7.32 seconds

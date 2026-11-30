@@ -1,0 +1,28 @@
+# Nmap 7.991 scan initiated Thu Nov 26 01:25:46 2026 as: /usr/lib/nmap/nmap --privileged -n -sC -sV -p 21,3632,6667,6697,8787 -oA /home/kali/metasploitable_service_enum 192.168.56.102
+Nmap scan report for 192.168.56.102
+Host is up (0.0020s latency).
+
+PORT     STATE SERVICE VERSION
+21/tcp   open  ftp     vsftpd 2.3.4
+|_ftp-anon: Anonymous FTP login allowed (FTP code 230)
+| ftp-syst: 
+|   STAT: 
+| FTP server status:
+|      Connected to 192.168.56.101
+|      Logged in as ftp
+|      TYPE: ASCII
+|      No session bandwidth limit
+|      Session timeout in seconds is 300
+|      Control connection is plain text
+|      Data connections will be plain text
+|      vsFTPd 2.3.4 - secure, fast, stable
+|_End of status
+3632/tcp open  distccd distccd v1 ((GNU) 4.2.4 (Ubuntu 4.2.4-1ubuntu4))
+6667/tcp open  irc     UnrealIRCd
+6697/tcp open  irc     UnrealIRCd
+8787/tcp open  drb     Ruby DRb RMI (Ruby 1.8; path /usr/lib/ruby/1.8/drb)
+MAC Address: 08:00:27:64:A5:A4 (Oracle VirtualBox virtual NIC)
+Service Info: Host: irc.Metasploitable.LAN; OS: Unix
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Thu Nov 26 01:25:53 2026 -- 1 IP address (1 host up) scanned in 7.32 seconds

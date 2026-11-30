@@ -1,0 +1,19 @@
+digraph CybersecurityLab {
+    rankdir=TB;
+    graph [label="CYBERSECURITY ASSESSMENT LAB ARCHITECTURE",
+           labelloc=t, fontsize=20, fontname="Arial"];
+    node [shape=box, style="rounded,filled",
+          fontname="Arial", fontsize=11];
+
+    host [label="Windows Host Machine\nVirtualBox", fillcolor="#dbeafe"];
+    kali [label="Kali Linux\nSecurity Testing VM\nNAT: 10.0.2.15\nHost-only: 192.168.56.103",
+          fillcolor="#dcfce7"];
+    target [label="Metasploitable 2\nIntentionally Vulnerable Target\nHost-only: 192.168.56.102",
+            fillcolor="#fee2e2"];
+    internet [label="Internet / Updates", fillcolor="#fef3c7"];
+
+    host -> kali [label="VirtualBox"];
+    host -> target [label="VirtualBox"];
+    kali -> internet [label="NAT"];
+    kali -> target [label="Host-only Network\n192.168.56.0/24"];
+}

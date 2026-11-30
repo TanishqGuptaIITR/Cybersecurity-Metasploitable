@@ -1,0 +1,54 @@
+
+RECONNAISSANCE ANALYSIS
+
+Target IP: 192.168.56.102
+Target: Metasploitable 2
+Tool: Nmap 7.99
+Scan type: TCP full-port service/version detection
+Command: nmap -sV -p- --open -n 192.168.56.102
+
+RESULTS
+
+Total open TCP ports identified: 30
+
+The target was reachable during the scan.
+Nmap detected multiple services, including FTP, SSH,
+Telnet, HTTP, SMB, RPC, MySQL, PostgreSQL, VNC,
+IRC, Java RMI and other network services.
+
+IMPORTANT OBSERVATIONS
+
+1. Port 1524: Nmap identified a Metasploitable root shell.
+2. Port 21: vsftpd 2.3.4 detected.
+3. Ports 6667 and 6697: UnrealIRCd detected.
+4. Ports 23, 512, 513 and 514: Legacy remote-access
+   services detected.
+5. Multiple database and application services were exposed.
+
+PRELIMINARY SECURITY ASSESSMENT
+
+The target exposes a large attack surface.
+Several services require further investigation for
+known vulnerabilities and insecure configurations.
+
+These observations are reconnaissance results.
+They are not, by themselves, proof that every service
+contains an exploitable vulnerability.
+
+NEXT STEPS
+
+- Perform vulnerability assessment using Greenbone.
+- Investigate high-priority services.
+- Validate selected vulnerabilities.
+- Document evidence and remediation.
+
+EVIDENCE
+
+Original Nmap output:
+metasploitable_full_version_scan.nmap
+
+Grepable output:
+metasploitable_full_version_scan.gnmap
+
+XML output:
+metasploitable_full_version_scan.xml

@@ -1,0 +1,82 @@
+
+CYBERSECURITY ASSESSMENT — METHODOLOGY
+
+1. OBJECTIVE
+
+The objective of this project is to perform a controlled
+security assessment of an intentionally vulnerable machine
+using standard cybersecurity tools and techniques.
+
+2. LAB ENVIRONMENT
+
+The assessment uses two virtual machines:
+
+- Kali Linux: Testing machine.
+- Metasploitable 2: Intentionally vulnerable target.
+
+The machines are intended to communicate through an isolated
+Host-only network. Kali also uses NAT for internet access.
+The network configuration will be verified and documented.
+
+3. SCOPE
+
+The assessment is restricted to the local virtual lab.
+Only the designated Metasploitable 2 machine is in scope.
+
+No external systems or public IP addresses are targets.
+
+4. TESTING METHODOLOGY
+
+Phase 1 — Environment Setup
+Configure the virtual machines and establish an isolated
+testing environment.
+
+Phase 2 — Reconnaissance
+Identify the target machine and determine its IP address.
+Use Nmap to discover accessible hosts and open ports.
+
+Phase 3 — Service Enumeration
+Identify services, service versions and other information
+associated with discovered open ports.
+
+Phase 4 — Vulnerability Assessment
+Use Greenbone/OpenVAS to scan the target for known
+vulnerabilities and review the scan results.
+
+Phase 5 — Vulnerability Analysis
+Validate relevant findings, understand their impact,
+and prioritize them using CVSS severity ratings.
+
+Phase 6 — Proof of Concept
+Demonstrate selected vulnerabilities in the controlled
+lab environment, documenting the procedure and results.
+
+Phase 7 — Packet Capture
+Capture relevant lab network traffic using Wireshark
+and examine the communication patterns.
+
+Phase 8 — Remediation
+Recommend security measures to mitigate the identified
+vulnerabilities.
+
+Phase 9 — Documentation
+Organize screenshots, scan results, packet captures,
+proof-of-concept evidence and remediation guidance.
+
+5. TOOLS
+
+- Nmap: Network discovery and service enumeration.
+- Greenbone/OpenVAS: Vulnerability assessment.
+- Wireshark: Network traffic capture and analysis.
+- Kali Linux: Security testing environment.
+- Oracle VirtualBox: Virtualization platform.
+
+6. SAFETY AND ETHICAL CONSIDERATIONS
+
+All testing is conducted within an authorized,
+isolated virtual laboratory.
+
+The intentionally vulnerable target must not be exposed
+to the public internet or an untrusted network.
+
+Testing is limited to the defined project scope.

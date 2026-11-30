@@ -1,0 +1,52 @@
+
+SERVICE ENUMERATION ANALYSIS
+
+Target IP: 192.168.56.102
+Tool: Nmap 7.99
+Scan type: Default script and service/version detection
+
+Command:
+nmap -sC -sV -p 21,3632,6667,6697,8787 -n 192.168.56.102
+
+RESULTS
+
+1. Port 21 — FTP
+   Service: vsftpd 2.3.4
+   Finding: Anonymous FTP login allowed.
+   Evidence: Nmap ftp-anon script returned FTP code 230.
+
+2. Port 3632 — distccd
+   Service: distccd v1
+   Version: GNU 4.2.4
+
+3. Port 6667 — IRC
+   Service: UnrealIRCd
+
+4. Port 6697 — IRC
+   Service: UnrealIRCd
+
+5. Port 8787 — Ruby DRb RMI
+   Version: Ruby 1.8
+
+SECURITY OBSERVATIONS
+
+- Anonymous FTP access is confirmed.
+- FTP control and data connections are unencrypted.
+- distccd, UnrealIRCd and Ruby DRb require further investigation.
+- Service exposure does not independently prove exploitability.
+
+EVIDENCE
+
+Original output:
+metasploitable_service_enum.nmap
+
+Grepable output:
+metasploitable_service_enum.gnmap
+
+XML output:
+metasploitable_service_enum.xml
+
+NEXT STEPS
+
+Investigate the identified services, validate relevant
+vulnerabilities and document evidence.
