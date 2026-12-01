@@ -1,0 +1,52 @@
+CYBERSECURITY LAB SETUP PROCEDURE
+
+1. VIRTUALIZATION ENVIRONMENT
+Oracle VirtualBox was used on a Windows host to create
+and run two virtual machines.
+
+2. KALI LINUX CONFIGURATION
+Kali Linux was configured as the security testing machine.
+
+Network Adapter 1: NAT
+Interface: eth0
+IPv4 Address: 10.0.2.15/24
+
+Network Adapter 2: Host-only
+Interface: eth1
+IPv4 Address: 192.168.56.103/24
+
+3. METASPLOITABLE 2 CONFIGURATION
+Metasploitable 2 was configured as the intentionally
+vulnerable target machine.
+
+Network Adapter: Host-only only
+IPv4 Address: 192.168.56.102/24
+
+4. NETWORK DESIGN
+NAT provides internet connectivity to Kali.
+Host-only provides isolated communication between
+Kali and Metasploitable 2.
+
+The target is not connected directly to the internet
+or configured in bridged networking mode.
+
+5. CONNECTIVITY VERIFICATION
+Kali interfaces were inspected using:
+ip -br addr
+
+Routing information was inspected using:
+ip route
+
+Connectivity was tested using:
+ping -c 4 192.168.56.102
+
+The test returned four successful replies out of
+four packets transmitted, with zero packet loss.
+
+6. SECURITY PRECAUTIONS
+Testing was restricted to the isolated virtual lab.
+Metasploitable 2 was not exposed to the external network.
+
+7. ARCHITECTURE
+Network diagram: lab_architecture.png
+Editable diagram: lab_architecture.dot

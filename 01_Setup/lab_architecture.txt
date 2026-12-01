@@ -1,29 +1,47 @@
-CYBERSECURITY LAB ARCHITECTURE
+CYBERSECURITY LAB ARCHITECTURE AND NETWORK CONFIGURATION
 
-Host:
-Windows computer running Oracle VirtualBox.
+HOST SYSTEM
+Operating System: Windows
+Virtualization Platform: Oracle VirtualBox
 
-Virtual Machine 1:
-Kali Linux
-Role: Security testing machine.
-Tools: Nmap, Greenbone, Wireshark.
-Network: NAT + Host-only.
+VIRTUAL MACHINE 1: KALI LINUX
+Role: Security testing and assessment machine.
+Tools: Nmap, Greenbone/OpenVAS, Wireshark.
+Network Adapter 1: NAT
+Interface: eth0
+IPv4 Address: 10.0.2.15/24
+Default Gateway: 10.0.2.2
 
-Virtual Machine 2:
-Metasploitable 2
+Network Adapter 2: Host-only
+Interface: eth1
+IPv4 Address: 192.168.56.103/24
+
+VIRTUAL MACHINE 2: METASPLOITABLE 2
 Role: Intentionally vulnerable target machine.
-Network: Host-only only.
+Network Adapter: Host-only only.
+IPv4 Address: 192.168.56.102/24
 
-Network Design:
-NAT provides internet connectivity to Kali.
-Host-only provides isolated communication between Kali
-and Metasploitable 2.
+NETWORK DESIGN
+The NAT adapter provides internet connectivity to Kali.
+The Host-only adapter provides isolated communication
+between Kali and Metasploitable 2.
 
-Security Boundary:
-Metasploitable 2 must not be exposed directly to
-the internet or bridged to the physical network.
+The default route from Kali uses eth0.
+Traffic to 192.168.56.0/24 uses eth1.
 
-Verification:
-Actual interface names, IP addresses and adapter
-settings will be documented after verification.
+SECURITY BOUNDARY
+Metasploitable 2 is not connected directly to the internet
+and is not configured in bridged networking mode.
 
+CONNECTIVITY VERIFICATION
+Kali successfully pinged 192.168.56.102.
+Observed result: 4 packets transmitted, 4 received,
+0% packet loss.
+
+CONFIGURATION VERIFICATION
+Kali interfaces and routing table were inspected using:
+ip -br addr
+ip route
+
+Note: IP addresses reflect the observed lab configuration
+at the time of assessment.

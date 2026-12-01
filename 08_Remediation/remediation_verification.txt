@@ -1,0 +1,29 @@
+REMEDIATION VERIFICATION
+
+Target: 192.168.56.102
+Vulnerability: Anonymous FTP access enabled
+Affected Service: vsftpd 2.3.4
+Affected Port: TCP 21
+
+Remediation Applied:
+Disabled the vsftpd service through its xinetd configuration
+by setting disable = yes in /etc/xinetd.d/vsftpd.
+
+Service Action:
+Restarted xinetd successfully.
+
+Verification 1 - Nmap:
+Command: nmap -n -p 21 192.168.56.102
+Result: 21/tcp closed ftp
+
+Verification 2 - FTP Client:
+Command: ftp 192.168.56.102
+Result: Connection refused
+
+Conclusion:
+The vsftpd service is no longer reachable on TCP port 21.
+The remediation was independently verified from Kali Linux.
+
+Note:
+This remediation disables the entire vsftpd service,
+not just anonymous authentication.

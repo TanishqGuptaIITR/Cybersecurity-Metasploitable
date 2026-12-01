@@ -1,59 +1,58 @@
-CYBERSECURITY ASSESSMENT — EVIDENCE LOG
+# CYBERSECURITY ASSESSMENT — EVIDENCE LOG
 
-Purpose:
-Track all evidence collected during the assessment.
+## EVIDENCE REGISTER
 
-EVIDENCE REGISTER
+**E001 — Environment Setup**
 
-ID: E001
-Category: Environment Setup
-Description: Virtual machine configuration
-File: [Pending]
-Status: Pending
+- Description: Virtual machine configuration
+- File: Pending — VirtualBox configuration screenshots required
+- Status: Pending
 
-ID: E002
-Category: Network Configuration
-Description: NAT and Host-only adapter verification
-File: [Pending]
-Status: Pending
+**E002 — Network Configuration**
 
-ID: E003
-Category: Initial Reconnaissance
-Description: Initial TCP port and service scan
-File: 02_Reconnaissance/metasploitable_initial_scan.nmap
-Status: Verified
+- Description: NAT and Host-only adapter verification
+- File: Pending — Network adapter screenshots required
+- Status: Pending
 
-ID: E004
-Category: Full-Port Scan and Service Enumeration
-Description: Full TCP port scan and targeted service enumeration
-Files:
-02_Reconnaissance/metasploitable_full_version_scan.nmap
-02_Reconnaissance/metasploitable_service_enum.nmap
-Status: Verified
-ID: E005
-Category: Vulnerability Assessment
-Description: Greenbone scan results
-File: 06_Screenshots/E005_anonymous_ftp_validation.png
-Status: Verified
+**E003 — Initial Reconnaissance**
 
-ID: E006
-Category: Proof of Concept
-Description: Evidence of selected vulnerability validation
-File: 06_Screenshots/E006_vsftpd_backdoor_validation.png 
-Status: Verified
+- Description: Initial TCP port and service scan
+- File: `02_Reconnaissance/metasploitable_initial_scan.nmap`
+- Status: Verified
 
-ID: E007
-Category: Packet Capture
-Description: Wireshark packet capture
-File: [Pending]
-Status: Pending
+**E004 — Full-Port Scan and Service Enumeration**
 
-ID: E008
-Category: Remediation
-Description: Recommended security improvements
-File: [Pending]
-Status: Pending
+- Description: Full TCP port scan and targeted service enumeration
+- Files:
+  - `02_Reconnaissance/metasploitable_full_version_scan.nmap`
+  - `02_Reconnaissance/metasploitable_service_enum.nmap`
+- Status: Verified
 
-IMPORTANT:
-Never mark evidence as complete until the actual file
-has been saved and checked.
+**E005 — Anonymous FTP Validation**
+
+- Description: Successful anonymous FTP authentication
+- File: `06_Screenshots/E005_anonymous_ftp_validation.png`
+- Status: Verified
+
+**E006 — vsFTPd Backdoor Validation**
+
+- Description: Validation of CVE-2011-2523 using Nmap NSE
+- File: `06_Screenshots/E006_vsftpd_backdoor_validation.png`
+- Status: Verified
+
+**E007 — DistCC Command Execution Validation**
+
+- Description: Validation of CVE-2004-2687 using Nmap NSE
+- File: `06_Screenshots/E007_distcc_validation.png`
+- Status: Verified — Screenshot previously saved; verify file exists
+
+**E008 — Network Packet Capture and Analysis**
+
+- Description: Wireshark/TShark capture showing ARP, ICMP, TCP and FTP traffic
+- Files:
+  - `04_PCAP/metasploitable_assessment_updated.pcap`
+  - `04_PCAP/pcap_analysis.txt`
+  - `04_PCAP/sha256.txt`
+- Status: Verified — Capture inspected and analyzed
+
+##

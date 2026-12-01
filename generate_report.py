@@ -99,11 +99,11 @@ page()
 # PAGE 2: ABSTRACT
 H("2. Abstract")
 P("This report documents a controlled cybersecurity assessment of a Metasploitable 2 virtual machine. The assessment was conducted from a Kali Linux virtual machine using a VirtualBox laboratory network. The work focused on identifying exposed network services, enumerating service versions, validating selected security weaknesses, documenting proof-of-concept evidence, and recommending defensive remediation.")
-P("Network reconnaissance was performed using Nmap. A full TCP port scan identified 30 open TCP ports on the target at the time of testing. Service enumeration provided additional information about exposed services and versions. Two findings were independently validated: anonymous FTP authentication on TCP port 21 and the backdoor associated with the distributed vsFTPd 2.3.4 package, CVE-2011-2523.")
+P("Network reconnaissance was performed using Nmap. A full TCP port scan identified 30 open TCP ports on the target at the time of testing. Three findings were independently validated: anonymous FTP authentication on TCP port 21, the backdoor associated with the distributed vsFTPd 2.3.4 package (CVE-2011-2523), and DistCC daemon command execution (CVE-2004-2687).")
 P("The anonymous FTP test confirmed that the server accepted an anonymous login. The directory listing observed during the test was empty; file upload and download permissions were not tested. The vsFTPd backdoor test used the Nmap NSE validation script, which demonstrated execution of the id command with root identity output.")
-P("This report distinguishes confirmed observations from untested assumptions. A complete Greenbone scan, packet capture, third validated vulnerability, and post-remediation verification are not claimed as completed unless supported by separate evidence.")
+P("A packet capture containing 40 frames was collected and analyzed. A service-level mitigation was applied to vsFTPd by disabling its xinetd service and was verified from Kali: TCP port 21 became closed and FTP connections were refused. The backdoored binary was not replaced, and DistCC remediation remains pending. A complete Greenbone scan and Burp Suite web application testing were not completed.")
 SH("Keywords")
-P("Network reconnaissance, vulnerability assessment, Nmap, Kali Linux, Metasploitable 2, FTP, vsFTPd, CVE-2011-2523, remediation.")
+P("Network reconnaissance, vulnerability assessment, Nmap, Kali Linux, Metasploitable 2, anonymous FTP, vsFTPd, DistCC, CVE-2011-2523, CVE-2004-2687, packet analysis, remediation.")
 page()
 
 # PAGE 3: OBJECTIVES AND SCOPE
@@ -279,97 +279,117 @@ P("Stop and disable the affected service, remove the compromised binary, install
 P("Evidence reference: E006_vsftpd_backdoor_validation.png; vsftpd_backdoor_CVE-2011-2523.txt; POC-01_vsftpd_backdoor.txt.")
 page()
 
-# PAGE 11: POC 1
-H("11. Proof of Concept — vsFTPd Backdoor")
+# PAGE 11: FINDING 3
+H("11. Finding 3 — DistCC Daemon Command Execution")
+SH("11.1 Summary")
+P("<b>Asset:</b> Metasploitable 2<br/><b>Service:</b> distccd v1<br/><b>Port:</b> TCP 3632<br/><b>CVE:</b> CVE-2004-2687<br/><b>CVSS v2:</b> 9.3 High<br/><b>Status:</b> Confirmed by targeted Nmap NSE validation")
+SH("11.2 Technical description")
+P("The DistCC service allows distributed compilation tasks. An exposed and vulnerable DistCC daemon can permit remote command execution. The finding is associated with CVE-2004-2687.")
+SH("11.3 Validation result")
+P("The Nmap distcc-cve2004-2687 NSE script reported the service as vulnerable. The recorded command result identified the execution context as uid=1(daemon) gid=1(daemon). This confirms command execution with the daemon account; it does not demonstrate root privileges.")
+SH("11.4 Risk")
+P("Remote command execution by an unauthenticated remote party can affect confidentiality, integrity, and availability. The recorded CVSS v2 score is 9.3 High, with vector AV:N/AC:M/Au:N/C:C/I:C/A:C.")
+SH("11.5 Recommendation and status")
+P("Disable distccd if it is not required. If distributed compilation is required, restrict access to trusted systems, apply appropriate network filtering, and use a maintained, securely configured version. Remediation of DistCC was not performed or verified during this assessment.")
+SH("11.6 Evidence")
+P("E007_distcc_validation.png; the recorded Nmap NSE output; findings_register.txt.")
+add_image(os.path.join(BASE, "06_Screenshots", "E007_distcc_validation.png"), 16*cm, 8*cm)
+page()
+
+# PAGE 12: POC 1
+H("12. Proof of Concept — vsFTPd Backdoor")
 P("The following screenshot records the Nmap NSE validation result. The script output identifies CVE-2011-2523 and displays the result of the id command.")
 add_image(os.path.join(BASE, "06_Screenshots", "E006_vsftpd_backdoor_validation.png"), 16*cm, 17*cm)
 P("Interpretation: the displayed uid=0(root) result confirms that the test command executed with root identity on the intentionally vulnerable target. This report does not claim an interactive shell beyond the recorded command result.")
 page()
 
-# PAGE 12: POC 2
-H("12. Proof of Concept — Anonymous FTP")
+# PAGE 13: POC 2
+H("13. Proof of Concept — Anonymous FTP")
 P("The following screenshot records the anonymous FTP validation. The service accepted the anonymous login. The directory listing observed during manual inspection was empty.")
 add_image(os.path.join(BASE, "06_Screenshots", "E005_anonymous_ftp_validation.png"), 16*cm, 17*cm)
 P("Interpretation: the evidence confirms anonymous authentication, not unrestricted file access. Upload and download tests were not performed.")
 page()
 
-# PAGE 13: REMEDIATION
-H("13. Remediation Plan")
-SH("13.1 FTP anonymous access")
+# PAGE 14: REMEDIATION
+H("14. Remediation and Verification")
+SH("14.1 Anonymous FTP and vsFTPd service")
+P("The initial anonymous FTP test returned FTP response code 230 and accepted an anonymous login. Changing anonymous_enable to NO in vsftpd.conf did not, by itself, prevent the tested anonymous login. The stronger service-level mitigation was therefore applied through the xinetd configuration.")
 para_list([
-    "Disable anonymous authentication in the FTP server configuration.",
-    "If anonymous access is essential, restrict it to a dedicated read-only directory.",
-    "Review file ownership and permissions to prevent access to sensitive locations.",
-    "Monitor logs for anonymous sessions and unusual access patterns.",
-    "Verify the change by attempting an anonymous login after remediation."
+    "A backup of /etc/xinetd.d/vsftpd was created.",
+    "The vsFTPd xinetd service was disabled by setting disable = yes.",
+    "The xinetd service was restarted.",
+    "From Kali, Nmap reported TCP port 21 as closed.",
+    "A subsequent FTP connection attempt was refused."
 ])
-SH("13.2 vsFTPd backdoor")
+P("These results verify that the tested vsFTPd service on TCP port 21 was made unavailable. This disables the service rather than merely disabling anonymous authentication.")
+SH("14.2 Backdoor remediation limitations")
+P("The same service-level mitigation makes the tested vsFTPd backdoor inaccessible through TCP port 21. However, the compromised or backdoored binary was not removed or replaced, and a full system-integrity investigation was not performed. The host must not be considered fully remediated on this basis alone.")
+SH("14.3 DistCC remediation")
+P("DistCC on TCP port 3632 was confirmed vulnerable during testing. It was not disabled, patched, or subjected to post-remediation verification during this assessment.")
+SH("14.4 Further defensive actions")
 para_list([
-    "Stop and disable the affected FTP service immediately.",
-    "Remove the compromised or untrusted vsFTPd binary.",
-    "Install a verified, patched package from a trusted repository.",
-    "Investigate system integrity and logs for evidence of compromise.",
-    "Rebuild the system from trusted media if compromise cannot be ruled out.",
-    "Restrict FTP exposure and prefer secure alternatives such as SFTP."
+    "Replace compromised software with a trusted, verified package.",
+    "Investigate logs and system integrity for evidence of prior compromise.",
+    "Restrict or disable unnecessary services, including DistCC.",
+    "Apply firewall rules, least privilege, and supported security updates.",
+    "Repeat validation after remediation and retain the resulting evidence."
 ])
-SH("13.3 General hardening")
-para_list([
-    "Disable unnecessary services and close unused ports.",
-    "Keep operating systems and applications supported and updated.",
-    "Use firewall rules to limit access to required services.",
-    "Apply strong authentication and least-privilege permissions.",
-    "Review logs and conduct periodic vulnerability assessments."
-])
-P("Remediation actions were recommended but were not applied to the target during this assessment. Post-remediation verification is therefore pending.")
+P("Supporting records: 08_Remediation/remediation_verification.txt and 08_Remediation/remediation_guide.txt.")
 page()
 
-# PAGE 14: LIMITATIONS AND EVIDENCE
-H("14. Limitations and Evidence Management")
-SH("14.1 Assessment limitations")
+# PAGE 15: LIMITATIONS AND EVIDENCE
+H("15. Limitations and Evidence Management")
+SH("15.1 Assessment limitations")
 para_list([
-    "Two vulnerabilities are confirmed and documented in the available evidence.",
-    "Anonymous FTP file upload and download permissions were not tested.",
-    "The third independently validated vulnerability is not included as a confirmed result.",
-    "Greenbone services were started, but a completed Greenbone scan result is not included.",
-    "A PCAP capture is not present in the supplied project file inventory.",
-    "No remediation was applied, so post-remediation verification is pending."
+    "Three findings were validated: anonymous FTP authentication, the vsFTPd backdoor, and DistCC command execution.",
+    "Anonymous FTP upload and download permissions were not tested; the observed directory listing was empty.",
+    "The updated packet capture contains FTP protocol traffic, but it is not by itself proof of successful anonymous authentication. The separate E005 evidence records the accepted login.",
+    "The vsFTPd service was disabled and its port closure verified, but the backdoored binary was not replaced and full system integrity was not established.",
+    "DistCC remediation and post-remediation verification remain pending.",
+    "Greenbone/OpenVAS services were started, but a completed vulnerability scan result is not included.",
+    "Burp Suite web application testing was not completed."
 ])
-SH("14.2 Evidence inventory")
+SH("15.2 Packet capture")
+P("The updated capture, metasploitable_assessment_updated.pcap, contains 40 Ethernet frames and 3,661 bytes over approximately 49.73 seconds. The recorded protocol hierarchy reports 34 IPv4 packets, 8 ICMP packets, 26 TCP packets, 11 FTP packets, and 6 ARP packets.")
+P("SHA-256: 8f7e9ea5e69a7eea5381f832fa0c387446a5815102d7a159b04f94e82dfba035")
+P("The capture documents network traffic generated during the assessment. It should be interpreted alongside the separate screenshots and command outputs.")
+SH("15.3 Evidence inventory")
 para_list([
-    "Nmap initial scan outputs: .nmap, .gnmap, and .xml.",
-    "Nmap full version scan outputs: .nmap, .gnmap, and .xml.",
-    "Nmap targeted service enumeration outputs: .nmap, .gnmap, and .xml.",
+    "Nmap initial, full-version, and targeted service-enumeration outputs in .nmap, .gnmap, and .xml formats.",
     "E005: anonymous FTP validation screenshot.",
     "E006: vsFTPd backdoor validation screenshot.",
-    "Two finding documents and two PoC documents."
+    "E007: DistCC command-execution validation screenshot.",
+    "Updated PCAP, pcap_analysis.txt, and sha256.txt.",
+    "Three finding records and the corresponding proof-of-concept documentation.",
+    "Remediation guide and post-change verification record."
 ])
-SH("14.3 Evidence integrity")
-P("The original scan outputs and screenshots should be retained without modification. Each screenshot should be associated with its corresponding finding and evidence-log entry. The original command output is preferable to a recreated or manually edited representation.")
+SH("15.4 Evidence integrity")
+P("Original scan outputs, screenshots, and packet captures should be retained without modification. The SHA-256 value is recorded to support integrity checking of the updated PCAP. Each evidence item should be associated with its corresponding finding and evidence-log entry.")
 page()
 
-# PAGE 15: CONCLUSION
-H("15. Conclusion")
-P("The assessment established a working isolated laboratory and completed network reconnaissance of the Metasploitable 2 target. The full TCP scan identified 30 open ports, demonstrating a broad exposed service surface. Targeted enumeration identified several legacy services requiring careful review.")
-P("Two findings were validated with recorded evidence. First, anonymous FTP authentication was accepted on TCP port 21. The observed root directory listing was empty, and file transfer permissions were not tested. Second, the vsFTPd backdoor associated with CVE-2011-2523 was validated using the Nmap NSE script, which returned root identity output for the id command.")
-P("The findings demonstrate why service exposure, software integrity, authentication configuration, and validation are important components of a security assessment. The recommended remediation includes disabling unnecessary anonymous access, replacing compromised software, reducing exposed services, applying least privilege, and monitoring system activity.")
-P("The assessment has limitations. A third independently validated vulnerability, a completed Greenbone scan, PCAP evidence, and post-remediation verification are not claimed as completed in this report. These limitations are stated to preserve the accuracy and reproducibility of the assessment.")
+# PAGE 16: CONCLUSION
+H("16. Conclusion")
+P("The assessment established an isolated VirtualBox laboratory and completed network reconnaissance of the Metasploitable 2 target. The full TCP scan identified 30 open TCP ports at the time of testing. Targeted service enumeration identified legacy services requiring further security review.")
+P("Three findings were validated. Anonymous FTP authentication was accepted on TCP port 21, although the observed directory listing was empty and file-transfer permissions were not tested. The vsFTPd backdoor associated with CVE-2011-2523 was validated by Nmap NSE output showing the id command executing with root identity. DistCC command execution associated with CVE-2004-2687 was also validated, with the command running as the low-privilege daemon account.")
+P("A 40-frame packet capture was collected and analyzed. The vsFTPd service was disabled through xinetd, and the mitigation was verified from Kali by observing TCP port 21 as closed and an FTP connection being refused. This was a service-level mitigation only: the backdoored binary was not replaced, and system integrity was not fully assessed.")
+P("DistCC remediation remains pending. A completed Greenbone/OpenVAS scan and Burp Suite web application testing are not included. These limitations are stated to distinguish completed, evidence-supported work from outstanding tasks.")
 SH("Final statement")
-P("The results provide a documented baseline of the target's observed security weaknesses and a practical remediation plan for improving its security posture.")
+P("The assessment provides a reproducible record of three validated weaknesses, supporting evidence, one verified service-level mitigation, and further defensive actions required to improve the target's security posture.")
 page()
 
-# PAGE 16: APPENDIX / FILES
-H("16. Appendix — Project Artifact Inventory")
+# PAGE 17: APPENDIX / FILES
+H("17. Appendix — Project Artifact Inventory")
 P("The following project artifacts support the assessment and should be submitted alongside this report where the submission portal permits separate evidence uploads.")
 SH("Setup")
 P("01_Setup/lab_architecture.txt<br/>01_Setup/lab_architecture.dot<br/>01_Setup/lab_architecture.png")
 SH("Reconnaissance")
 P("02_Reconnaissance/metasploitable_initial_scan.*<br/>02_Reconnaissance/metasploitable_full_version_scan.*<br/>02_Reconnaissance/metasploitable_service_enum.*<br/>02_Reconnaissance/initial_scan_analysis.txt<br/>02_Reconnaissance/reconnaissance_analysis.txt<br/>02_Reconnaissance/service_enumeration_analysis.txt")
 SH("Vulnerability assessment and PoCs")
-P("03_Vulnerability_Scans/ftp_anonymous_access.txt<br/>03_Vulnerability_Scans/vsftpd_backdoor_CVE-2011-2523.txt<br/>05_PoC/POC-01_vsftpd_backdoor.txt<br/>05_PoC/POC-02_anonymous_ftp.txt")
+P("03_Vulnerability_Scans/ftp_anonymous_access.txt<br/>03_Vulnerability_Scans/vsftpd_backdoor_CVE-2011-2523.txt<br/>03_Vulnerability_Scans/findings_register.txt<br/>05_PoC/POC-01_vsftpd_backdoor.txt<br/>05_PoC/POC-02_anonymous_ftp.txt")
 SH("Screenshots and remediation")
-P("06_Screenshots/E005_anonymous_ftp_validation.png<br/>06_Screenshots/E006_vsftpd_backdoor_validation.png<br/>06_Screenshots/evidence_log.txt<br/>08_Remediation/remediation_guide.txt")
+P("06_Screenshots/E005_anonymous_ftp_validation.png<br/>06_Screenshots/E006_vsftpd_backdoor_validation.png<br/>06_Screenshots/E007_distcc_validation.png<br/>06_Screenshots/evidence_log.txt<br/>04_PCAP/metasploitable_assessment_updated.pcap<br/>04_PCAP/pcap_analysis.txt<br/>04_PCAP/sha256.txt<br/>08_Remediation/remediation_guide.txt<br/>08_Remediation/remediation_verification.txt")
 SH("Reproducibility note")
-P("The scan output files contain the recorded technical results. The accompanying analysis documents summarize observations. The screenshots provide visual evidence for the two validated findings. Readers should consult the original artifacts when reproducing or independently reviewing the assessment.")
+P("The scan output files contain the recorded technical results. The accompanying analysis documents summarize observations. Screenshots E005, E006, and E007 provide visual evidence for the three validated findings. The updated PCAP and its analysis provide supplementary network evidence. Readers should consult the original artifacts when reproducing or independently reviewing the assessment.")
 page()
 
 doc = SimpleDocTemplate(

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+generate_report_backup.py
+update_report.py
+07_Report/Cybersecurity_Assessment_Report_original.pdf
+Cybersecurity_Assessment_Evidence.zip

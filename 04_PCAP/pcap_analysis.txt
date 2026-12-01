@@ -1,0 +1,38 @@
+PACKET CAPTURE ANALYSIS
+
+File: metasploitable_assessment_updated.pcap
+Interface: eth1
+Target: 192.168.56.102
+Format: PCAP
+Capture Duration: 49.726853 seconds
+Total Packets: 40
+File Size: 3661 bytes
+
+PROTOCOL STATISTICS
+
+Ethernet: 40 frames
+IPv4: 34 packets
+ICMP: 8 packets
+TCP: 26 packets
+FTP: 11 packets
+ARP: 6 packets
+
+OBSERVATIONS
+
+1. ICMP traffic confirms network connectivity checks.
+2. ARP packets show address resolution activity.
+3. TCP packets show communication with the target.
+4. FTP protocol traffic was successfully captured.
+5. The capture provides network-level evidence of FTP interaction.
+
+LIMITATIONS
+
+This capture does not independently establish successful
+anonymous authentication or command execution.
+Those findings are supported by separate validation evidence.
+
+TOOLS
+tcpdump
+Wireshark
+TShark
+capinfos
