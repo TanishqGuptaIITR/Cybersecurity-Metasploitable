@@ -2,17 +2,17 @@
 
 ## EVIDENCE REGISTER
 
-**E001 — Environment Setup**
+E001 - Virtual Machine Configuration
+Description: VirtualBox system and motherboard configuration
+File: 06_Screenshots/E001_virtual_machine_configuration.jpg
+Status: Verified
 
-- Description: Virtual machine configuration
-- File: Pending — VirtualBox configuration screenshots required
-- Status: Pending
-
-**E002 — Network Configuration**
-
-- Description: NAT and Host-only adapter verification
-- File: Pending — Network adapter screenshots required
-- Status: Pending
+E002 - Network Adapter Configuration
+Description: NAT and Host-only network adapter configuration
+Files:
+- 06_Screenshots/E002_adapter1_nat.png
+- 06_Screenshots/E002_adapter2_hostonly.jpg
+Status: Verified
 
 **E003 — Initial Reconnaissance**
 
@@ -54,5 +54,35 @@
   - `04_PCAP/pcap_analysis.txt`
   - `04_PCAP/sha256.txt`
 - Status: Verified — Capture inspected and analyzed
+E009 - Burp HTTP Interception
+Description: Successful HTTP request and response inspection through Burp Suite
+File: 06_Screenshots/E009_burp_http_interception.png
+Status: Verified
+
+E010 - DVWA Login Request
+Description: Captured DVWA login POST request in Burp Suite
+File: 06_Screenshots/E010_burp_dvwa_login_post.png
+Status: Verified
+
+E011 - DVWA SQL Injection
+Description: Manual SQL injection demonstration returning multiple user records
+File: 06_Screenshots/E010_dvwa_sql_injection.png
+Status: Manually validated in DVWA Low security
+
+E012 - Burp SQL Injection Traffic
+Description: Captured SQL injection request and corresponding response
+File: 06_Screenshots/E012_burp_sqli_request_response.png
+Status: Manually validated
+
+E013 - DVWA Reflected XSS
+Description: Reflected JavaScript payload testing in DVWA
+File: 06_Screenshots/E013_dvwa_reflected_xss.png
+Status: Manually demonstrated; screenshot evidence recorded
+
+E014 - Burp Reflected XSS Traffic
+Description: Captured URL-encoded XSS payload and reflected response
+File: 06_Screenshots/E014_burp_xss_request_response.png
+Status: Manually validated
+
 
 ##

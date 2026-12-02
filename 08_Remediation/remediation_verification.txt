@@ -27,3 +27,40 @@ The remediation was independently verified from Kali Linux.
 Note:
 This remediation disables the entire vsftpd service,
 not just anonymous authentication.
+
+============================================================
+DISTCC REMEDIATION — CVE-2004-2687
+============================================================
+
+Target: 192.168.56.102
+Affected service: DistCC
+Affected port: TCP 3632
+
+BEFORE REMEDIATION:
+- DistCC daemon was running.
+- STARTDISTCC="true"
+- ALLOWEDNETS="0.0.0.0/0"
+- LISTENER="0.0.0.0"
+- Nmap confirmed TCP port 3632 open.
+- Nmap NSE confirmed command execution as uid=1(daemon).
+
+REMEDIATION APPLIED:
+- Backed up /etc/default/distcc.
+- Changed STARTDISTCC to "false".
+- Restricted ALLOWEDNETS to "127.0.0.1".
+- Restricted LISTENER to "127.0.0.1".
+- Stopped running DistCC processes using killall distccd.
+
+AFTER REMEDIATION:
+- No distccd processes found.
+- Nmap verification from Kali:
+  sudo nmap -n -p 3632 192.168.56.102
+- Result: 3632/tcp closed distccd.
+
+CONCLUSION:
+DistCC remote command execution was mitigated by stopping
+the daemon and disabling its automatic startup.
+
+LIMITATION:
+The vulnerable DistCC software was not uninstalled or
+upgraded. The service-level remediation was verified.

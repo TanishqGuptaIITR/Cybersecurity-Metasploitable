@@ -101,7 +101,7 @@ H("2. Abstract")
 P("This report documents a controlled cybersecurity assessment of a Metasploitable 2 virtual machine. The assessment was conducted from a Kali Linux virtual machine using a VirtualBox laboratory network. The work focused on identifying exposed network services, enumerating service versions, validating selected security weaknesses, documenting proof-of-concept evidence, and recommending defensive remediation.")
 P("Network reconnaissance was performed using Nmap. A full TCP port scan identified 30 open TCP ports on the target at the time of testing. Three findings were independently validated: anonymous FTP authentication on TCP port 21, the backdoor associated with the distributed vsFTPd 2.3.4 package (CVE-2011-2523), and DistCC daemon command execution (CVE-2004-2687).")
 P("The anonymous FTP test confirmed that the server accepted an anonymous login. The directory listing observed during the test was empty; file upload and download permissions were not tested. The vsFTPd backdoor test used the Nmap NSE validation script, which demonstrated execution of the id command with root identity output.")
-P("A packet capture containing 40 frames was collected and analyzed. A service-level mitigation was applied to vsFTPd by disabling its xinetd service and was verified from Kali: TCP port 21 became closed and FTP connections were refused. The backdoored binary was not replaced, and DistCC remediation remains pending. A complete Greenbone scan and Burp Suite web application testing were not completed.")
+P("A packet capture containing 40 frames was collected and analyzed. A service-level mitigation was applied to vsFTPd by disabling its xinetd service and was verified from Kali: TCP port 21 became closed and FTP connections were refused. The backdoored binary was not replaced, and DistCC remediation remains pending. A complete Greenbone scan was not completed. Burp Suite testing was performed against DVWA at Low security and demonstrated SQL injection and reflected XSS.")
 SH("Keywords")
 P("Network reconnaissance, vulnerability assessment, Nmap, Kali Linux, Metasploitable 2, anonymous FTP, vsFTPd, DistCC, CVE-2011-2523, CVE-2004-2687, packet analysis, remediation.")
 page()
@@ -372,7 +372,7 @@ H("16. Conclusion")
 P("The assessment established an isolated VirtualBox laboratory and completed network reconnaissance of the Metasploitable 2 target. The full TCP scan identified 30 open TCP ports at the time of testing. Targeted service enumeration identified legacy services requiring further security review.")
 P("Three findings were validated. Anonymous FTP authentication was accepted on TCP port 21, although the observed directory listing was empty and file-transfer permissions were not tested. The vsFTPd backdoor associated with CVE-2011-2523 was validated by Nmap NSE output showing the id command executing with root identity. DistCC command execution associated with CVE-2004-2687 was also validated, with the command running as the low-privilege daemon account.")
 P("A 40-frame packet capture was collected and analyzed. The vsFTPd service was disabled through xinetd, and the mitigation was verified from Kali by observing TCP port 21 as closed and an FTP connection being refused. This was a service-level mitigation only: the backdoored binary was not replaced, and system integrity was not fully assessed.")
-P("DistCC remediation remains pending. A completed Greenbone/OpenVAS scan and Burp Suite web application testing are not included. These limitations are stated to distinguish completed, evidence-supported work from outstanding tasks.")
+P("DistCC remediation remains pending. A completed Greenbone/OpenVAS scan is not included. Burp Suite testing against DVWA at Low security demonstrated SQL injection and reflected XSS. These limitations are stated to distinguish completed, evidence-supported work from outstanding tasks.")
 SH("Final statement")
 P("The assessment provides a reproducible record of three validated weaknesses, supporting evidence, one verified service-level mitigation, and further defensive actions required to improve the target's security posture.")
 page()
@@ -391,7 +391,26 @@ P("06_Screenshots/E005_anonymous_ftp_validation.png<br/>06_Screenshots/E006_vsft
 SH("Reproducibility note")
 P("The scan output files contain the recorded technical results. The accompanying analysis documents summarize observations. Screenshots E005, E006, and E007 provide visual evidence for the three validated findings. The updated PCAP and its analysis provide supplementary network evidence. Readers should consult the original artifacts when reproducing or independently reviewing the assessment.")
 page()
+# PAGE 18: WEB APPLICATION TESTING
+H("18. Web Application Security Testing")
 
+P("Additional web application testing was performed against Damn Vulnerable Web Application (DVWA) in the isolated laboratory. DVWA was configured at Low security for these demonstrations. These results apply to the DVWA training application and are separate from the three infrastructure findings on Metasploitable 2.")
+
+SH("18.1 SQL Injection")
+P("A normal User ID input of 1 returned one user record. The test input ' OR '1'='1 returned multiple user records. This demonstrates that the application accepted an injected SQL condition that evaluated as true. Burp Suite HTTP history captured the corresponding request and response.")
+
+SH("18.2 Reflected Cross-Site Scripting")
+P("The test payload was &lt;script&gt;alert('XSS')&lt;/script&gt;. The application reflected the injected script in its HTTP response, and the browser executed it, displaying a JavaScript alert. Burp Suite captured the URL-encoded payload and corresponding response.")
+
+SH("18.3 Evidence References")
+P("SQL Injection: 06_Screenshots/E010_dvwa_sql_injection.png and 06_Screenshots/E012_burp_sqli_request_response.png.")
+P("Reflected XSS: 06_Screenshots/E013_dvwa_reflected_xss.png and 06_Screenshots/E014_burp_xss_request_response.png.")
+P("Additional request evidence: 06_Screenshots/E010_burp_dvwa_login_post.png.")
+
+SH("18.4 Limitations")
+P("These tests were performed with DVWA at Low security. They demonstrate the relevant vulnerabilities in the intentionally vulnerable training application. No CVSS score has been assigned to these demonstrations, and they are not counted as additional infrastructure vulnerabilities on the target.")
+
+page()
 doc = SimpleDocTemplate(
     OUT, pagesize=A4,
     rightMargin=2*cm, leftMargin=2*cm,
